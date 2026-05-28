@@ -1,97 +1,249 @@
-# 📊 Macro Insight AI Agent (v3.0: SARIMAX-ADF Engine)
+# 📊 Macro Insight AI Agent
 
-**Advanced Macroeconomic Analysis with Automated Stationarity & Lag Optimization**
+> AI-powered macroeconomic time-series analytics system with automated stationarity testing, SARIMAX optimization, and agent-based analytical workflows.
 
-> Operationalizing econometric theory (SARIMAX) into a robust, production-ready AI Agent system for emerging market analysis.
-
-🔗 **Live Demo**: [macro-insight-agent-36u7rxpwgjksqvqbdzzugu.streamlit.app](https://macro-insight-agent-36u7rxpwgjksqvqbdzzugu.streamlit.app)
-
----
-
-## 📌 Overview
-
-This project bridges theoretical econometrics and modern Agentic AI. It implements an **ARX (Autoregressive model with Exogenous variables)** framework using **SARIMAX**, specifically tuned to analyze how global macroeconomic shocks propagate into the Cambodian used-car export market.
+🔗 **Live Demo**:
+https://macro-insight-agent-36u7rxpwgjksqvqbdzzugu.streamlit.app
 
 ---
 
-## 🚀 Key Technical Features
+# 📌 Overview
 
-| Feature | Detail |
-| :--- | :--- |
-| **Automated Stationarity** | Implements dynamic ADF-test based differencing (d=0, 1, 2) to ensure robust modeling |
-| **Optimal Lag Selection** | Automatically explores AR order (p=1 to 4) based on AIC to maximize predictive power |
-| **SARIMAX Engine** | Single-equation estimation (PC1) with exogenous controls (FedRate, WTI, DXY, SCFI) |
-| **Agentic Workflow** | LangGraph orchestrates data acquisition, statistical estimation, and visualization |
-| **Local Data Pipeline** | Seamless integration with local Excel datasets (data.xlsx, PC_Scores.xlsx) |
+Macro Insight AI Agent is a time-series analytics system that operationalizes econometric modeling into an automated analytical workflow.
 
----
+The system was designed to analyze how global macroeconomic shocks propagate into emerging used-car export markets using:
 
-## 📈 Statistical Framework
+* SARIMAX statistical modeling
+* automated stationarity testing
+* lag optimization
+* agent-based workflow orchestration
 
-$$\text{PC1}_t = c + \sum_{k=1}^p \phi_k \text{PC1}_{t-k} + \gamma' \mathbf{X}_t + \epsilon_t$$
-Where $\mathbf{X}_t = [\text{FedRate}_t, \text{WTI}_t, \text{DXY}_t, \text{SCFI}_t]'$
+The project combines traditional econometrics with modern AI workflow systems to create a reproducible analytics pipeline.
 
 ---
 
-## 📊 Analysis Results
+# 🚀 Key Highlights
 
-| Metric | Result |
-| :--- | :--- |
-| **Target Market** | Cambodia (PC1: Used-car Demand Index) |
-| **Model** | SARIMAX (p=3, 0, 0) |
-| **Key Finding (FedRate → PC1)** | $\gamma$ = -0.1533 (p < 0.05) |
-| **Data Source** | Local Macro Indicators (Excel) |
+| Feature                | Detail                                          |
+| ---------------------- | ----------------------------------------------- |
+| Statistical Engine     | SARIMAX with exogenous macroeconomic variables  |
+| Automated Stationarity | Dynamic ADF-test differencing loop              |
+| Lag Optimization       | Automatic AIC-based AR order search             |
+| Workflow Orchestration | LangGraph agent pipeline                        |
+| Deployment             | Streamlit-based interactive analytics dashboard |
 
 ---
 
-## 🏗️ System Architecture
+# 📈 Core Analysis Result
 
-```text
-User Input
-    ↓
-LangGraph Agent (Orchestrator)
-    ↓
-┌──────────────────────────────────────┐
-│ Node 1: Dynamic ADF Stationarity Test │
-│ Node 2: SARIMAX Optimal Lag Search    │
-│ Node 3: Model Estimation & Inference  │
-│ Node 4: IRF Visualization             │
-└──────────────────────────────────────┘
-    ↓
-Streamlit Dashboard Output
-📂 Project StructurePlaintextmacro-insight-agent/
-├── agent.py          # LangGraph agent workflow
-├── app.py            # Streamlit UI
-├── main.py           # Core SARIMAX engine
-├── data.xlsx         # Macroeconomic indicators
-├── PC_Scores.xlsx    # PCA-derived demand structural index
+| Metric                   | Result                          |
+| ------------------------ | ------------------------------- |
+| Target Market            | Cambodia Used-Car Export Market |
+| Statistical Model        | SARIMAX (3,0,0)                 |
+| Key Finding              | FedRate → PC1                   |
+| Coefficient              | γ = -0.1533                     |
+| Statistical Significance | p < 0.05                        |
+
+---
+
+# 🏗️ System Architecture
+
+```text id="xfynr1"
+User Request
+      ↓
+LangGraph Orchestrator
+      ↓
+┌──────────────────────────────┐
+│ Stationarity Validation Node │
+│ Lag Optimization Node        │
+│ SARIMAX Estimation Node      │
+│ Analytics Visualization Node │
+└──────────────────────────────┘
+      ↓
+Interactive Streamlit Dashboard
+```
+
+---
+
+# 🔬 Statistical Pipeline
+
+## Problem
+
+Macroeconomic time-series data frequently suffers from:
+
+* non-stationarity
+* unstable lag structures
+* reproducibility issues
+
+Manual analytical workflows are difficult to scale and maintain.
+
+---
+
+# ✅ Solution
+
+Implemented an automated analytical workflow using SARIMAX + LangGraph orchestration.
+
+---
+
+## Pipeline Components
+
+### ① Dynamic Stationarity Validation
+
+Automatically performs:
+
+* ADF testing
+* iterative differencing
+* stationarity verification
+
+Supported differencing levels:
+
+```python id="zyzgj0"
+d = 0, 1, 2
+```
+
+---
+
+### ② Lag Optimization Engine
+
+Automatically explores:
+
+```python id="3lmbto"
+p = 1 ~ 4
+```
+
+Selection criterion:
+
+* minimum AIC score
+
+Benefits:
+
+* reduced overfitting
+* reproducible model selection
+
+---
+
+### ③ SARIMAX Estimation
+
+Model structure:
+
+\text{PC1}*t = c + \sum*{k=1}^{p} \phi_k \text{PC1}_{t-k} + \gamma' \mathbf{X}_t + \epsilon_t
+
+Exogenous variables:
+
+* FedRate
+* WTI
+* DXY
+* SCFI
+
+---
+
+### ④ Agent-based Workflow Orchestration
+
+LangGraph coordinates:
+
+* data loading
+* stationarity testing
+* model estimation
+* visualization generation
+
+This architecture improves:
+
+* modularity
+* reproducibility
+* analytical automation
+
+---
+
+# 📂 Project Structure
+
+```bash id="d76t0j"
+macro-insight-agent/
+│
+├── agent.py
+├── app.py
+├── main.py
+├── data.xlsx
+├── PC_Scores.xlsx
 └── README.md
 ```
-🛠️ **Tech Stack**
-
-| Category | Technology |
-| :--- | :--- |
-| **Agent Framework** | LangGraph |
-| **Econometrics** | statsmodels (SARIMAX, ADF) |
-| **Data Pipeline** | Pandas, Openpyxl |
-| **Visualization** | Matplotlib |
-| **UI** | Streamlit |
-| **Language** | Python 3.12+ |
 
 ---
 
-## 🔧 Troubleshooting & Engineering Notes
+# ⚡ Engineering Challenges
 
-* **Dynamic Stationarity**: Resolved non-stationarity issues by implementing automated ADF-test based differencing loops (d=0, 1, 2).
-* **Model Selection**: Integrated AIC-based iterative search for optimal AR order (p) to minimize model complexity.
-* **Streamlit Deployment**: Optimized `requirements.txt` to minimize build time and prevent memory overhead during CI/CD.
+## Dynamic Stationarity Handling
+
+Implemented iterative ADF-test loops to automatically resolve non-stationary macroeconomic series.
+
+Benefits:
+
+* improved robustness
+* reduced manual preprocessing
+* reproducible statistical workflow
 
 ---
 
-## 🎓 About
+## Automated Model Selection
 
-Senior at **Hankuk University of Foreign Studies**, double majoring in Statistics and Computer Science. This project operationalizes the SARIMAX-ADF methodology from my undergraduate research on macroeconomic shocks in emerging used-car export markets into a functional AI agent system.
+Integrated AIC-based iterative lag search to minimize unnecessary model complexity.
 
 ---
 
-*Last updated: April 2026*
+## Streamlit Deployment Optimization
+
+Optimized:
+
+* dependency management
+* memory usage
+* build stability
+
+to ensure reliable Streamlit Cloud deployment.
+
+---
+
+# 🧰 Tech Stack
+
+## Backend & Workflow
+
+LangGraph · Streamlit
+
+## Econometrics & Analytics
+
+statsmodels · SARIMAX · ADF Test
+
+## Data Processing
+
+Pandas · NumPy · Openpyxl
+
+## Visualization
+
+Matplotlib
+
+## Language
+
+Python 3.12+
+
+---
+
+# 📚 Lessons Learned
+
+This project demonstrated that reliable analytical systems require not only statistical theory, but also:
+
+* reproducible workflows
+* automated validation
+* scalable analytical pipelines
+* deployment stability
+* modular orchestration systems
+
+---
+
+# 👤 Author
+
+### Kunoong
+
+Applied AI Engineer focused on:
+
+* time-series analytics
+* AI infrastructure
+* statistical learning systems
+* deployable analytical workflows
