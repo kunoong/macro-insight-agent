@@ -21,8 +21,8 @@ def make_stationary(series, name, verbose=False):
 
 class MacroDataEngine:
     def __init__(self):
-        self.macro_file = 'data.xlsx'
-        self.pc_file = 'PC_Scores.xlsx'
+        self.macro_file = 'data/macro_indicators.xlsx'
+        self.pc_file = 'data/pc_scores.xlsx'
 
     def fetch_and_process(self):
         print(f"🚀 데이터 로드 시작: {self.macro_file}, {self.pc_file}")

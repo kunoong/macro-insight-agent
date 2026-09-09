@@ -1,13 +1,17 @@
 import operator
+from pathlib import Path
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 from typing import Annotated, TypedDict, List
 from langgraph.graph import StateGraph, END
+
 from statsmodels.tsa.stattools import adfuller
 from statsmodels.tsa.statespace.sarimax import SARIMAX
 import warnings
 from dotenv import load_dotenv
+
+TREND_PLOT = 'artifacts/macro_trend_final.png'
 
 load_dotenv()
 warnings.filterwarnings('ignore')
@@ -32,8 +36,8 @@ def make_stationary(series, name):
 
 class MacroDataEngine:
     def fetch_all(self):
-        macro_df = pd.read_excel('data.xlsx')
-        pc_df = pd.read_excel('PC_Scores.xlsx')
+        macro_df = pd.read_excel('data/macro_indicators.xlsx')
+        pc_df = pd.read_excel('data/pc_scores.xlsx')
         
         country_pc = pc_df[pc_df['국가명'] == '캄보디아'][['기간', 'PC1']].copy()
         country_pc = country_pc.sort_values('기간').reset_index(drop=True)
@@ -117,7 +121,8 @@ def visualize_node(state: AgentState):
                 va='bottom' if yval > 0 else 'top', fontsize=10, fontweight='bold')
         
     plt.tight_layout()
-    plt.savefig('macro_trend_final.png', dpi=300)
+    Path('artifacts').mkdir(exist_ok=True)
+    plt.savefig(TREND_PLOT, dpi=300)
     plt.close()
     return {"messages": ["Chart saved"]}
 

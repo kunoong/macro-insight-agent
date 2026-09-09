@@ -156,16 +156,21 @@ This architecture improves:
 
 # 📂 Project Structure
 
-```bash id="d76t0j"
+```bash
 macro-insight-agent/
 │
-├── agent.py
-├── app.py
-├── main.py
-├── data.xlsx
-├── PC_Scores.xlsx
+├── agent.py               # LangGraph 파이프라인 (앱이 실제로 쓰는 코드)
+├── app.py                 # Streamlit 화면
+├── sarimax_baseline.py    # 에이전트 없이 SARIMAX 만 돌리는 기준선
+├── data/
+│   ├── macro_indicators.xlsx
+│   └── pc_scores.xlsx
+├── requirements.txt
 └── README.md
 ```
+
+그림(`artifacts/macro_trend_final.png`)은 파이프라인이 만들어 내는 산출물이라
+저장소에 없다. `app.py` 를 돌리면 생긴다.
 
 ---
 
