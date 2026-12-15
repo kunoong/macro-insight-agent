@@ -22,6 +22,14 @@ The project combines traditional econometrics with modern AI workflow systems to
 
 ---
 
+# 🧑‍💻 My Role (solo project, 2026.04–05)
+
+* Designed the LangGraph workflow: FRED API → ADF test → AIC lag search → SARIMAX → impulse response → report
+* Deployed the dashboard on Streamlit Cloud
+* Built on my statistics undergraduate thesis (47 countries × 85 months panel, DPCA → DTW → VAR → VARX)
+
+---
+
 # 🚀 Key Highlights
 
 | Feature                | Detail                                          |
@@ -43,6 +51,8 @@ The project combines traditional econometrics with modern AI workflow systems to
 | Key Finding              | FedRate → PC1                   |
 | Coefficient              | γ = -0.1533                     |
 | Statistical Significance | p < 0.05                        |
+
+This γ comes from the app's SARIMAX (3,0,0) on a single market. My thesis used a VARX on panel data and reports a different estimate (γ = −0.2264).
 
 ---
 
@@ -242,9 +252,16 @@ This project demonstrated that reliable analytical systems require not only stat
 
 ---
 
+# ⚠️ Limitations
+
+* Single-market time series; statistical significance (p < 0.05) does not imply a causal effect.
+* AIC-based automatic lag search can overfit short series; results should be checked with out-of-sample forecasts.
+
+---
+
 # 👤 Author
 
-### Kunoong
+### Kunwoong Lee (이건웅)
 
 Applied AI Engineer focused on:
 
